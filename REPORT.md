@@ -17,6 +17,17 @@ _Generated automatically on 10 December 2026 from WHO Global Health Observatory 
 |   2010 |          12.3 |                      17.7 |
 |   2023 |           7.6 |                      17.1 |
 
+## By WHO region
+
+| region                |   countries |   avg_smoking_pct |   avg_ncd_premature_death_pct |     r |   critical | on_track_2025   |
+|:----------------------|------------:|------------------:|------------------------------:|------:|-----------:|:----------------|
+| Africa                |          40 |              9.60 |                         21.30 |  0.27 |          0 | 25 of 40        |
+| Americas              |          24 |             12.80 |                         16.70 | -0.12 |          0 | 13 of 24        |
+| Eastern Mediterranean |          17 |             19.10 |                         15.50 | -0.09 |          1 | 3 of 17         |
+| Europe                |          49 |             24.90 |                         14.70 |  0.22 |          5 | 11 of 50        |
+| South-East Asia       |          10 |             18.90 |                         19.10 |  0.29 |          2 | 3 of 10         |
+| Western Pacific       |          21 |             23.30 |                         21.00 |  0.72 |          6 | 8 of 26         |
+
 ## Highest composite risk
 
 |   risk_rank | country_name     |   smoking_pct |   ncd_premature_death_pct | risk_tier                               |
