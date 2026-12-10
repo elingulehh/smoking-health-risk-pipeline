@@ -1,0 +1,39 @@
+version: 2
+
+models:
+  - name: stg_gho__facts
+    description: One row per WHO fact (indicator x country x year x sex), typed.
+    data_tests:
+      - unique_combination:
+          arguments:
+            columns: [indicator_code, country_code, year, sex]
+    columns:
+      - name: fact_id
+        data_tests: [not_null]
+      - name: indicator_code
+        data_tests:
+          - not_null
+          - relationships:
+              arguments: {to: ref('indicators'), field: indicator_code}
+      - name: country_code
+        data_tests: [not_null]
+      - name: year
+        data_tests:
+          - not_null
+          - value_between:
+              arguments: {min_value: 1990, max_value: 2050}
+      - name: sex
+        data_tests:
+          - not_null
+          - accepted_values:
+              arguments: {values: [both, male, female]}
+      - name: value
+        data_tests:
+          - not_null
+          - value_between:
+              arguments: {min_value: 0, max_value: 5000}
+
+  - name: stg_gho__countries
+    columns:
+      - name: country_code
+        data_tests: [unique, not_null]

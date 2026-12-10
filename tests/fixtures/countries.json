@@ -1,0 +1,44 @@
+{
+ "value": [
+  {
+   "Code": "KEN",
+   "Title": "Kenya",
+   "Dimension": "COUNTRY",
+   "ParentDimension": "REGION",
+   "ParentCode": "AFR",
+   "ParentTitle": "Africa"
+  },
+  {
+   "Code": "UGA",
+   "Title": "Uganda",
+   "Dimension": "COUNTRY",
+   "ParentDimension": "REGION",
+   "ParentCode": "AFR",
+   "ParentTitle": "Africa"
+  },
+  {
+   "Code": "ZAF",
+   "Title": "South Africa",
+   "Dimension": "COUNTRY",
+   "ParentDimension": "REGION",
+   "ParentCode": "AFR",
+   "ParentTitle": "Africa"
+  },
+  {
+   "Code": "GBR",
+   "Title": "United Kingdom of Great Britain and Northern Ireland",
+   "Dimension": "COUNTRY",
+   "ParentDimension": "REGION",
+   "ParentCode": "EUR",
+   "ParentTitle": "Europe"
+  },
+  {
+   "Code": "IDN",
+   "Title": "Indonesia",
+   "Dimension": "COUNTRY",
+   "ParentDimension": "REGION",
+   "ParentCode": "SEAR",
+   "ParentTitle": "South-East Asia"
+  }
+ ]
+}

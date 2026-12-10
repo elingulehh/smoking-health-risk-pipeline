@@ -1,0 +1,78 @@
+name: Scheduled pipeline
+
+on:
+  schedule:
+    - cron: "0 3 * * 1"   # Mondays 03:00 UTC (06:00 Nairobi)
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  issues: write
+
+concurrency:
+  group: pipeline
+  cancel-in-progress: false
+
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    env:
+      WAREHOUSE_PATH: ${{ github.workspace }}/data/warehouse.duckdb
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+      - run: pip install -r requirements.txt
+
+      # Keep the warehouse between runs so the ingestion log can tell when WHO revised data.
+      - name: Restore warehouse
+        uses: actions/cache/restore@v4
+        with:
+          path: data/warehouse.duckdb
+          key: warehouse-${{ github.run_id }}
+          restore-keys: warehouse-
+
+      - name: Extract and load (WHO GHO API)
+        id: ingest
+        run: python -m ingestion.run
+
+      - name: Transform and test (dbt)
+        working-directory: transform
+        run: |
+          dbt source freshness --profiles-dir .
+          dbt build --profiles-dir .
+
+      - name: Export marts and regenerate report
+        run: |
+          python -m ingestion.export
+          python -m analysis.report
+
+      - name: Save warehouse
+        if: always()
+        uses: actions/cache/save@v4
+        with:
+          path: data/warehouse.duckdb
+          key: warehouse-${{ github.run_id }}
+
+      - name: Commit refreshed data if anything changed
+        run: |
+          if [ -z "$(git status --porcelain -- data/marts)" ]; then
+            echo "No data changes; nothing to commit."
+            exit 0
+          fi
+          git config user.name "pipeline-bot"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/marts REPORT.md
+          git commit -m "data: refresh WHO smoking and NCD marts ($(date -u +%F))"
+          git push
+
+      - name: Open an issue if the pipeline failed
+        if: failure()
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh issue create \
+            --title "Scheduled pipeline failed on $(date -u +%F)" \
+            --body "Run: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}"

@@ -1,0 +1,15 @@
+version: 2
+
+sources:
+  - name: raw
+    schema: raw
+    description: Landing tables written by the Python ingestion job. One JSON payload per API record.
+    tables:
+      - name: gho_facts
+        description: Every WHO GHO fact for the tracked indicators, replaced per indicator on each run.
+        loaded_at_field: _loaded_at
+        freshness:
+          warn_after: {count: 8, period: day}
+          error_after: {count: 15, period: day}
+      - name: gho_countries
+      - name: ingestion_log

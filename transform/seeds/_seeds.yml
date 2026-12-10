@@ -1,0 +1,13 @@
+version: 2
+seeds:
+  - name: indicators
+    description: Catalogue of the WHO indicators the pipeline tracks, with a friendly column name for each.
+    columns:
+      - name: indicator_code
+        data_tests: [unique, not_null]
+      - name: indicator_key
+        data_tests: [unique, not_null]
+      - name: category
+        data_tests:
+          - accepted_values:
+              arguments: {values: [exposure, outcome]}

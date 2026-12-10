@@ -1,0 +1,72 @@
+version: 2
+
+models:
+  - name: dim_country
+    description: WHO member states and their WHO region.
+    columns:
+      - name: country_code
+        description: ISO 3166-1 alpha-3 code.
+        data_tests: [unique, not_null]
+
+  - name: fct_health_indicators
+    description: >
+      Grain: country x year x sex x indicator. Exposure series are linearly interpolated
+      between WHO estimate years (is_interpolated = true for filled rows).
+    data_tests:
+      - unique_combination:
+          arguments:
+            columns: [country_code, year, sex, indicator_key]
+    columns:
+      - name: country_code
+        data_tests:
+          - not_null
+          - relationships:
+              arguments: {to: ref('dim_country'), field: country_code}
+      - name: indicator_key
+        data_tests:
+          - relationships:
+              arguments: {to: ref('indicators'), field: indicator_key}
+      - name: value
+        data_tests: [not_null]
+
+  - name: mart_country_year_risk
+    description: "Grain: country x year. Smoking exposure and health outcomes side by side (both sexes)."
+    data_tests:
+      - unique_combination:
+          arguments:
+            columns: [country_code, year]
+    columns:
+      - name: smoking_pct
+        data_tests:
+          - value_between:
+              arguments: {min_value: 0, max_value: 100}
+      - name: ncd_premature_death_pct
+        data_tests:
+          - value_between:
+              arguments: {min_value: 0, max_value: 100}
+
+  - name: mart_tobacco_target_progress
+    description: "Grain: country. Relative reduction in tobacco use vs the WHO 2010 -> 2025 target."
+    columns:
+      - name: country_code
+        data_tests: [unique, not_null]
+
+  - name: mart_country_risk_profile
+    description: "Grain: country. Composite risk score and tier for the latest fully observed year."
+    columns:
+      - name: country_code
+        data_tests: [unique, not_null]
+      - name: risk_tier
+        data_tests: [not_null]
+
+  - name: mart_exposure_outcome_correlation
+    description: "Grain: outcome year x lag. Cross-country correlation of smoking with premature NCD mortality."
+    data_tests:
+      - unique_combination:
+          arguments:
+            columns: [outcome_year, lag_years]
+    columns:
+      - name: pearson_r
+        data_tests:
+          - value_between:
+              arguments: {min_value: -1, max_value: 1}

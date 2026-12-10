@@ -1,0 +1,7 @@
+indicator_code,indicator_key,indicator_name,category,unit
+M_Est_tob_curr_std,tobacco_use_pct,"Current tobacco use prevalence, age-standardized",exposure,%
+M_Est_smk_curr_std,smoking_pct,"Current tobacco smoking prevalence, age-standardized",exposure,%
+M_Est_smk_daily_std,daily_smoking_pct,"Daily tobacco smoking prevalence, age-standardized",exposure,%
+NCDMORT3070,ncd_premature_death_pct,"Probability of dying age 30-70 from CVD, cancer, diabetes or chronic respiratory disease",outcome,%
+WHS2_131,ncd_death_rate_per_100k,"Age-standardized NCD mortality rate",outcome,per 100 000
+WHOSIS_000001,life_expectancy_years,"Life expectancy at birth",outcome,years
