@@ -66,6 +66,15 @@ def build_report(marts: Path, focus: str = FOCUS) -> str:
     focus_name = focus_row.iloc[0].country_name if not focus_row.empty else focus
     focus_trend["year"] = focus_trend["year"].astype(str)
     lines += ["", f"## {focus_name} over time", "", focus_trend.to_markdown(index=False, floatfmt=".1f")]
+    regions = con.sql(
+        """select region_name as region, countries, avg_smoking_pct, avg_ncd_premature_death_pct,
+                  smoking_ncd_correlation as r, critical_risk_countries as critical,
+                  countries_on_track || ' of ' || countries_with_target_data as on_track_2025
+           from mart_region_summary order by region_name"""
+    ).df() if (marts / "mart_region_summary.parquet").exists() else None
+    if regions is not None:
+        lines += ["", "## By WHO region", "", regions.to_markdown(index=False, floatfmt=".2f")]
+
     lines += [
         "",
         "## Highest composite risk",

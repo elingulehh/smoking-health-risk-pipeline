@@ -14,6 +14,7 @@ MARTS = [
     "mart_tobacco_target_progress",
     "mart_country_risk_profile",
     "mart_exposure_outcome_correlation",
+    "mart_region_summary",
 ]
 
 

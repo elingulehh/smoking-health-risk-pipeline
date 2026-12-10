@@ -24,6 +24,7 @@ risk = load("mart_country_year_risk")
 profile = load("mart_country_risk_profile")
 progress = load("mart_tobacco_target_progress")
 corr = load("mart_exposure_outcome_correlation")
+regions = load("mart_region_summary")
 
 st.title("🚭 Smoking Health Risk Analysis")
 st.caption(
@@ -120,3 +121,12 @@ with right:
         hide_index=True,
         width="stretch",
     )
+
+if not regions.empty:
+    st.subheader("By WHO region")
+    st.dataframe(regions, hide_index=True, width="stretch")
+
+st.caption(
+    "Source: WHO, Global Health Observatory (tobacco control and NCD indicators), accessed via the GHO "
+    "OData API, with acknowledgement of the WHO member states that supplied the data. Not affiliated with WHO."
+)

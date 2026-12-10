@@ -35,6 +35,7 @@ flowchart LR
 | Which countries combine high smoking with a high premature NCD death rate? | `mart_country_risk_profile` |
 | Who is on track for the WHO target of a 30% relative cut in tobacco use (2010 to 2025)? | `mart_tobacco_target_progress` |
 | Across countries, how closely does smoking track premature NCD mortality, now and 10 years later? | `mart_exposure_outcome_correlation` |
+| Which WHO regions carry the most risk, and where do smoking and NCD deaths move together? | `mart_region_summary` |
 
 ## Data
 
@@ -65,7 +66,7 @@ underlying survey and vital-registration data. This project is not affiliated wi
 - **Raw layer stays schema-flexible.** API records land as JSON; dbt owns typing and naming.
 - **Gap filling with lineage.** WHO publishes tobacco estimates only for survey years. An `ASOF JOIN`
   interpolates the years in between, and every filled or projected value is flagged.
-- **47 automated data tests:** uniqueness of every grain, referential integrity, accepted values,
+- **50 automated data tests:** uniqueness of every grain, referential integrity, accepted values,
   range checks, a custom "estimate sits inside its uncertainty interval" test, and source freshness.
 - **CI without the network.** Pull requests run the full pipeline on synthetic fixtures that mirror
   the API's exact shape ([`tests/fixtures`](tests/fixtures)).
@@ -108,6 +109,43 @@ lineage graph.
   access). Correlations here are **ecological**: they describe countries, not individuals, and do
   not establish causation.
 
-## Findings and recommendations
+## Findings (WHO data as of December 2026)
 
-See [`REPORT.md`](REPORT.md), regenerated on every run.
+The numbers below come from the first full run. [`REPORT.md`](REPORT.md) is rewritten with the
+latest figures every week.
+
+1. **Smoking alone does not explain where people die early from NCDs.** Across 161 countries the
+   correlation between smoking prevalence and the probability of dying aged 30-70 from NCDs is
+   close to zero (r = 0.01 in 2023, and still about zero with a 10-year lag). Richer countries
+   tend to smoke more but treat NCDs better, which hides tobacco's effect at country level.
+2. **The link is strong in the Western Pacific.** Within that region r = 0.72, and the countries
+   with the highest composite risk are mostly Pacific island states (Solomon Islands, Kiribati,
+   Vanuatu, Fiji) where both smoking and premature NCD deaths are high.
+3. **Africa is the region doing best on the WHO target.** 25 of 40 African countries are on
+   track for a 30% cut in tobacco use between 2010 and 2025, against 11 of 50 in Europe and 3 of
+   17 in the Eastern Mediterranean. Globally, 63 of 167 countries are on track.
+4. **Kenya is on track, but its NCD burden is rising anyway.** Tobacco use is projected to fall
+   from 14.8% (2010) to 9.3% (2025), a 37% relative cut. Over 2000-2023 smoking fell from 17.7%
+   to 7.6%, yet the age-standardized NCD death rate rose from 818 to 1,000 per 100,000.
+5. **Smoking in East Africa is overwhelmingly male.** In Kenya 14.1% of men smoke against 1.1%
+   of women (2023). South Africa is the outlier in the region at 38.6% of men, and it is the
+   only country in the comparison whose tobacco use is not falling.
+
+## Recommendations
+
+**For public health planning**
+
+- Aim cessation support at men, who account for almost all smoking in East Africa.
+- In Kenya, keep tobacco control going but widen NCD prevention beyond tobacco (blood pressure,
+  diabetes screening, diet, alcohol, air quality), because NCD deaths are rising while smoking falls.
+- Put tobacco-control resources first where smoking and NCD deaths move together: the Western
+  Pacific cluster and the "Critical" tier in `mart_country_risk_profile`.
+- Use the target-progress mart to pick peers: Rwanda, Tanzania and Uganda cut tobacco use by more
+  than 50% since 2010, which makes them useful comparisons for countries that are off track.
+
+**For the analysis itself**
+
+- Country averages cannot measure individual risk. The next step is individual-level survey data
+  (WHO STEPS or the Global Adult Tobacco Survey) to estimate risk by age, sex and habit.
+- Add confounders (income, health spending, alcohol, air pollution) and model NCD mortality with
+  them, so tobacco's share of the burden can be separated out.

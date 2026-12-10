@@ -70,3 +70,9 @@ models:
         data_tests:
           - value_between:
               arguments: {min_value: -1, max_value: 1}
+
+  - name: mart_region_summary
+    description: "Grain: WHO region. Smoking, NCD burden, their correlation, and 2025 target progress."
+    columns:
+      - name: region_name
+        data_tests: [unique, not_null]
