@@ -7,7 +7,6 @@ To track another indicator, add it here and to transform/seeds/indicators.csv.
 EXPOSURE_INDICATORS = {
     "M_Est_tob_curr_std": "Current tobacco use prevalence, age-standardized (%)",
     "M_Est_smk_curr_std": "Current tobacco smoking prevalence, age-standardized (%)",
-    "M_Est_smk_daily_std": "Daily tobacco smoking prevalence, age-standardized (%)",
 }
 
 OUTCOME_INDICATORS = {

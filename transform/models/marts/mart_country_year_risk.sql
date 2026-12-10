@@ -6,7 +6,7 @@ with f as (
 both_sexes as (
     pivot (select country_code, year, indicator_key, value from f where sex = 'both')
     on indicator_key in (
-        'tobacco_use_pct', 'smoking_pct', 'daily_smoking_pct',
+        'tobacco_use_pct', 'smoking_pct',
         'ncd_premature_death_pct', 'ncd_death_rate_per_100k', 'life_expectancy_years'
     )
     using first(value)
@@ -41,7 +41,6 @@ select
     b.year,
     b.tobacco_use_pct,
     b.smoking_pct,
-    b.daily_smoking_pct,
     s.male_smoking_pct,
     s.female_smoking_pct,
     round(s.male_smoking_pct - s.female_smoking_pct, 2) as smoking_sex_gap_pp,

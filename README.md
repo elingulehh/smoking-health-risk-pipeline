@@ -15,7 +15,7 @@ rebuilds and tests the warehouse, refreshes the dashboard data and rewrites
 
 ```mermaid
 flowchart LR
-    A[WHO GHO OData API<br/>6 indicators, ~195 countries] -->|Python extract<br/>retries + pagination| B[(DuckDB<br/>raw schema)]
+    A[WHO GHO OData API<br/>5 indicators, ~195 countries] -->|Python extract<br/>retries + pagination| B[(DuckDB<br/>raw schema)]
     B -->|dbt staging<br/>typing, sex-code normalisation| C[staging views]
     C -->|dbt intermediate<br/>linear interpolation of survey years| D[intermediate views]
     D -->|dbt marts<br/>risk scores, target progress, correlations| E[(marts tables)]
@@ -45,7 +45,6 @@ free [OData API](https://www.who.int/data/gho/info/gho-odata-api). No API key is
 |---|---|---|
 | Exposure | `M_Est_tob_curr_std` | Current tobacco use prevalence, age-standardized (%) |
 | Exposure | `M_Est_smk_curr_std` | Current tobacco smoking prevalence, age-standardized (%) |
-| Exposure | `M_Est_smk_daily_std` | Daily tobacco smoking prevalence, age-standardized (%) |
 | Outcome | `NCDMORT3070` | Probability of dying age 30-70 from CVD, cancer, diabetes or chronic respiratory disease (%) |
 | Outcome | `WHS2_131` | Age-standardized NCD mortality rate (per 100 000) |
 | Outcome | `WHOSIS_000001` | Life expectancy at birth (years) |

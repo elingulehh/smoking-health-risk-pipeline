@@ -49,7 +49,7 @@ def fact(code, iso, region, region_name, year, sex, value, dim2=None, comment=No
 
 def build():
     out = {}
-    for code, share in [("M_Est_tob_curr_std", 1.15), ("M_Est_smk_curr_std", 1.0), ("M_Est_smk_daily_std", 0.8)]:
+    for code, share in [("M_Est_tob_curr_std", 1.15), ("M_Est_smk_curr_std", 1.0)]:
         rows = []
         for iso, _, reg, reg_name in COUNTRIES:
             for y in TOBACCO_YEARS:
