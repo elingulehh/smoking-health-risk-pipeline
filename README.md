@@ -11,6 +11,8 @@ rebuilds and tests the warehouse, refreshes the dashboard data and rewrites
 
 **Stack:** Python · DuckDB · dbt · GitHub Actions · Streamlit · Altair
 
+![Dashboard on the latest WHO data](docs/dashboard.png)
+
 ## Architecture
 
 ```mermaid
